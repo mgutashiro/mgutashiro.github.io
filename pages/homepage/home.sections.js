@@ -32,10 +32,10 @@ const RAW = [
     {
         id: "philosophy",
         label: "Philosophy",
-        route: "/pages/VelvetRuinsPage",
+        route: 'https://gc-philosophy-crypt.neocities.org/',
         hasFrame: true,
         hasCTA: true,
-        ctaLabel: "Coming Soon!",
+        ctaLabel: "Visit the Crypt",
     },
 ]
 

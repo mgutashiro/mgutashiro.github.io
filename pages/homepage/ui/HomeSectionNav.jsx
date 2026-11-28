@@ -1,6 +1,11 @@
-import { useState } from 'react';
-import SkullLogo from '/src/assets/components/logo/SkullLogo';
-import './HomeSectionNav.css';
+
+import { useState } from 'react'
+
+import SkullLogo from '/src/assets/components/logo/SkullLogo'
+import { clamp01 } from '../scroll/mapProgress'
+import { scrollToSection } from '../scroll/scrollToSection'
+
+import './HomeSectionNav.css'
 
 const NAV_ITEMS = [
     { id: 'about', label: 'About' },
@@ -9,22 +14,6 @@ const NAV_ITEMS = [
     { id: 'philosophy', label: 'Philosophy' },
 ]
 
-function scrollToHomeSection(sectionId) {
-    const scroller = document.getElementById('page-home')
-    const section = document.getElementById(sectionId)
-
-    if (!scroller || !section) return
-
-    const reduceMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)'
-    ).matches
-
-    scroller.scrollTo({
-        top: section.offsetTop,
-        behavior: reduceMotion ? 'auto' : 'smooth',
-    })
-}
-
 export default function HomeSectionNav({
     activeId,
     tLocal = 0,
@@ -32,28 +21,15 @@ export default function HomeSectionNav({
     const [isShaking, setIsShaking] = useState(false)
 
     const activeIndex = NAV_ITEMS.findIndex(
-        (item) => item.id === activeId
+        ({ id }) => id === activeId
     )
 
     const isVisible = activeIndex >= 0
     const lastIndex = NAV_ITEMS.length - 1
 
-    const trackerPosition = isVisible
-        ? Math.min(
-            lastIndex,
-            activeIndex + (
-                activeIndex < lastIndex ? tLocal : 0
-            )
-        )
+    const progress = isVisible
+        ? clamp01((activeIndex + clamp01(tLocal)) / lastIndex)
         : 0
-
-    function startShake() {
-        setIsShaking(false)
-
-        requestAnimationFrame(() => {
-            setIsShaking(true)
-        })
-    }
 
     return (
         <nav
@@ -61,12 +37,14 @@ export default function HomeSectionNav({
                 isVisible ? 'is-visible' : ''
             }`}
             style={{
-                '--home-nav-position': trackerPosition,
+                '--home-nav-progress': `${progress * 100}%`,
             }}
             aria-label="Homepage sections"
             aria-hidden={!isVisible}
         >
             <div className="home-section-nav__track">
+
+                {/* Navigation rail */}
                 <span
                     className="home-section-nav__line"
                     aria-hidden="true"
@@ -77,9 +55,10 @@ export default function HomeSectionNav({
                     aria-hidden="true"
                 />
 
+                {/* Moving skull tracker */}
                 <span
                     className="home-section-nav__tracker"
-                    onPointerEnter={startShake}
+                    onPointerEnter={() => setIsShaking(true)}
                     onPointerLeave={() => setIsShaking(false)}
                     onAnimationEnd={() => setIsShaking(false)}
                     aria-hidden="true"
@@ -91,24 +70,26 @@ export default function HomeSectionNav({
                     />
                 </span>
 
-                {NAV_ITEMS.map((item, index) => {
-                    const isActive = item.id === activeId
+                {/* Section markers */}
+                {NAV_ITEMS.map(({ id, label }, index) => {
+                    const isActive = id === activeId
 
                     return (
                         <button
-                            key={item.id}
+                            key={id}
                             type="button"
                             className={`home-section-nav__item ${
                                 isActive ? 'is-active' : ''
                             }`}
                             style={{
-                                '--home-nav-item-index': index,
+                                '--home-nav-item-position':
+                                    `${(index / lastIndex) * 100}%`,
                             }}
                             tabIndex={isVisible ? 0 : -1}
                             aria-current={
                                 isActive ? 'location' : undefined
                             }
-                            onClick={() => scrollToSection(item.id)}
+                            onClick={() => scrollToSection(id)}
                         >
                             <span
                                 className="home-section-nav__tick"
@@ -116,7 +97,7 @@ export default function HomeSectionNav({
                             />
 
                             <span className="home-section-nav__label">
-                                {item.label}
+                                {label}
                             </span>
                         </button>
                     )

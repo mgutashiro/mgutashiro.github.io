@@ -1,36 +1,63 @@
-export default function AboutButtons({ index, total, onBack, onNext }) {
-    const isFirst = index === 0
-    const isLast = index === total - 1
+
+function AboutNavButton({
+    direction,
+    disabled,
+    onClick,
+}) {
+    const isBack = direction === 'back'
+    const label = isBack ? 'Back' : 'Next'
+    const side = isBack ? 'left' : 'right'
 
     return (
-        <div className="aboutButtons">
-            <button
-                type="button"
-                className="aboutNavButton aboutNavButton--back"
-                onClick={onBack}
-                disabled={isFirst}
-                aria-label="Previous about panel"
-            >
-                <span className="aboutNavButton__glow" aria-hidden="true" />
-                    <span className="aboutNavButton__label aboutNavButton__label--left">Back</span>
-                    <span className="aboutNavButton__circle" aria-hidden="true">
-                    <span className="aboutNavButton__triangle aboutNavButton__triangle--left" />
-                </span>
-            </button>
+        <button
+            type="button"
+            className={`aboutNavButton aboutNavButton--${direction}`}
+            onClick={onClick}
+            disabled={disabled}
+            aria-label={`${isBack ? 'Previous' : 'Next'} about panel`}
+        >
+            <span
+                className="aboutNavButton__glow"
+                aria-hidden="true"
+            />
 
-            <button
-                type="button"
-                className="aboutNavButton aboutNavButton--next"
-                onClick={onNext}
-                disabled={isLast}
-                aria-label="Next about panel"
+            <span
+                className={`aboutNavButton__label aboutNavButton__label--${side}`}
             >
-                <span className="aboutNavButton__glow" aria-hidden="true" />
-                <span className="aboutNavButton__circle" aria-hidden="true">
-                    <span className="aboutNavButton__triangle aboutNavButton__triangle--right" />
-                </span>
-                <span className="aboutNavButton__label aboutNavButton__label--right">Next</span>
-            </button>
+                {label}
+            </span>
+
+            <span
+                className="aboutNavButton__circle"
+                aria-hidden="true"
+            >
+                <span
+                    className={`aboutNavButton__triangle aboutNavButton__triangle--${side}`}
+                />
+            </span>
+        </button>
+    )
+}
+
+export default function AboutButtons({
+    index,
+    total,
+    onBack,
+    onNext,
+}) {
+    return (
+        <div className="aboutButtons">
+            <AboutNavButton
+                direction="back"
+                disabled={index <= 0}
+                onClick={onBack}
+            />
+
+            <AboutNavButton
+                direction="next"
+                disabled={index >= total - 1}
+                onClick={onNext}
+            />
         </div>
     )
 }

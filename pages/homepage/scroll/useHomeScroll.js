@@ -1,37 +1,50 @@
-import { useEffect, useState } from 'react'
 
-const clamp01 = (x) => Math.max(0, Math.min(1, x))
+import { useEffect, useState } from 'react'
+import { clamp01 } from './mapProgress'
 
 export default function useHomeScroll() {
-  const [p, setP] = useState(0)
+    const [p, setP] = useState(0)
 
-  useEffect(() => {
-    const scroller = document.getElementById('page-home')
-    if (!scroller) return
+    useEffect(() => {
+        const scroller = document.getElementById('page-home')
+        if (!scroller) return
 
-    let raf = 0
+        let frameId = null
 
-    const update = () => {
-      raf = 0
-      const maxScroll = Math.max(1, scroller.scrollHeight - scroller.clientHeight)
-      setP(clamp01(scroller.scrollTop / maxScroll))
-    }
+        function update() {
+            frameId = null
 
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update)
-    }
+            const maxScroll = Math.max(
+                1,
+                scroller.scrollHeight - scroller.clientHeight
+            )
 
-    update()
+            setP(clamp01(scroller.scrollTop / maxScroll))
+        }
 
-    scroller.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+        function scheduleUpdate() {
+            if (frameId === null) {
+                frameId = requestAnimationFrame(update)
+            }
+        }
 
-    return () => {
-      if (raf) window.cancelAnimationFrame(raf)
-      scroller.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-    }
-  }, [])
+        update()
 
-  return { p }
+        scroller.addEventListener('scroll', scheduleUpdate, {
+            passive: true,
+        })
+
+        window.addEventListener('resize', scheduleUpdate)
+
+        return () => {
+            if (frameId !== null) {
+                cancelAnimationFrame(frameId)
+            }
+
+            scroller.removeEventListener('scroll', scheduleUpdate)
+            window.removeEventListener('resize', scheduleUpdate)
+        }
+    }, [])
+
+    return { p }
 }

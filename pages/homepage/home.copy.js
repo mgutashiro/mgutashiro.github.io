@@ -11,7 +11,7 @@ export const HOME_COPY = {
             {
                 id: 'about-01',
                 body: text(`
-Graveyard Chemist is a platform that bridges science, computation, and visual design together to make complex scientific ideas more understandle and accessible by integrating different mediums. 
+Graveyard Chemist is a platform that bridges science, computation, and visual design together to make complex scientific ideas more understandable and accessible by integrating different mediums. 
 
 The goal is to translate abstract concepts into experiences that invite curiosity.                
             `),
@@ -20,8 +20,7 @@ The goal is to translate abstract concepts into experiences that invite curiosit
                 id: 'about-02',
                 body: text(`
 On here, different disciplines are used through various mediums to help strengthen theoretical thinking and to better communicate the understanding and the learning process through a modernistic lens.
-
-The entwinement of Philosophy, Literature, Art, and Design also are some of the topics explored here.`)
+                `)
             },
             {
                 id: 'about-03',

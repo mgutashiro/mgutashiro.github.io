@@ -1,38 +1,27 @@
-import { useMemo } from 'react'
 
-const clamp01 = (x) => Math.max(0, Math.min(1, x))
-
-function findByProgress(p, sections) {
-  const x = clamp01(p)
-
-  for (let i = 0; i < sections.length; i++) {
-    const s = sections[i]
-    const [a, b] = s.t
-    const isLast = i === sections.length - 1
-
-    if ((x >= a && x < b) || (isLast && x >= a && x <= b)) {
-      const span = Math.max(1e-6, b - a)
-      return {
-        activeId: s.id,
-        tLocal: clamp01((x - a) / span),
-        active: s,
-      }
-    }
-  }
-
-  return {
-    activeId: sections[0]?.id ?? 'intro',
-    tLocal: 0,
-    active: sections[0] ?? null,
-  }
-}
+import { clamp01, range } from './mapProgress'
 
 export default function useActiveSection(p, sections = []) {
-  return useMemo(() => {
-    if (!sections.length) {
-      return { activeId: 'intro', tLocal: 0, active: null }
+    const progress = clamp01(p)
+
+    const active = sections.find(({ t: [start, end] }, index) => {
+        const isLast = index === sections.length - 1
+
+        return progress >= start &&
+            (progress < end || (isLast && progress === end))
+    })
+
+    if (!active) {
+        return {
+            activeId: sections[0]?.id ?? 'intro',
+            tLocal: 0,
+            active: sections[0] ?? null,
+        }
     }
 
-    return findByProgress(p, sections)
-  }, [p, sections])
+    return {
+        activeId: active.id,
+        tLocal: range(progress, ...active.t, null),
+        active,
+    }
 }

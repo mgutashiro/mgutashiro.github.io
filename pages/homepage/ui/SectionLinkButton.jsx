@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom'
 
 export default function SectionLinkButton({
     to,
-    label='Enter',
-    variant='spec',
-    kind='primary',
-    icon="→"
+    label = 'Enter',
+    variant = 'spec',
+    kind = 'primary',
+    icon = '→',
 }) {
     if (!to) return null
+
+    const isExternal = /^https?:\/\//i.test(to)
 
     return (
         <a
@@ -15,10 +16,19 @@ export default function SectionLinkButton({
             data-variant={variant}
             data-kind={kind}
             href={to}
-            aria-label={label}
+            target={isExternal ? '_blank' : undefined}
+            rel={isExternal ? 'noopener noreferrer' : undefined}
         >
-            <span className="slbLabel">{label}</span>
-            <span className="slbIcon" aria-hidden="true">{icon}</span>
+            <span className="slbLabel">
+                {label}
+            </span>
+
+            <span
+                className="slbIcon"
+                aria-hidden="true"
+            >
+                {icon}
+            </span>
         </a>
     )
 }

@@ -73,40 +73,40 @@ export default function TitleRig({
     <group ref={titleGroup}>
       <group position={[0, -0.22, 0]}>
 
-        <group position={[0, 1.0, 0]}>
+        <group position={[0, 0.92, 0]}>
           <Center precise disableY disableZ>
             <Text3D
               material={materialTitle}
               font={fontBoldUrl}
-              size={0.46}
+              size={0.52}
               height={0.07}
               curveSegments={10}
               bevelEnabled
               bevelThickness={0.007}
               bevelSize={0.0035}
               bevelSegments={3}
-              letterSpacing={0.03}
+              letterSpacing={0.025}
             >
-              {`GRAVEYARD`}
+              {'gRaveyard'}
             </Text3D>
           </Center>
         </group>
-        <group position={[0, -0.1, 0]}>
-            <Center precise disableY disableZ>
-              <Text3D
-                material={materialTitle}
-                font={fontBoldUrl}
-                size={0.72}
-                height={0.085}
-                curveSegments={10}
-                bevelEnabled
-                bevelThickness={0.008}
-                bevelSize={0.004}
-                bevelSegments={3}
-                letterSpacing={0.03}
-              >
-                {`CHEMIST`}
-              </Text3D>
+        <group position={[0, -0.10, 0]}>
+          <Center precise disableY disableZ>
+            <Text3D
+              material={materialTitle}
+              font={fontBoldUrl}
+              size={0.68}
+              height={0.085}
+              curveSegments={10}
+              bevelEnabled
+              bevelThickness={0.008}
+              bevelSize={0.004}
+              bevelSegments={3}
+              letterSpacing={0.025}
+            >
+              {'cheMist'}
+            </Text3D>
           </Center>
         </group>
         <group position={[0, -0.7, 0]} scale={[1.08, 1, 1]}>
