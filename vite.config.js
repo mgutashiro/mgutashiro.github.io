@@ -19,7 +19,7 @@ export default defineConfig({
   ],
 
   build: {
-    outDir: 'docs',      // ✅ deploy /docs via Pages
+    outDir: 'docs',
     emptyOutDir: true,
     sourcemap: true,
   },
